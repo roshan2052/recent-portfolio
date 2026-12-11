@@ -18,6 +18,8 @@ RUN apt-get update && apt-get install -y \
     libjpeg-dev libfreetype6-dev libicu-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg \
     && docker-php-ext-install pdo_mysql bcmath gd intl zip opcache \
+    ca-certificates \
+    && update-ca-certificates \
     && a2enmod rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
